@@ -1,0 +1,57 @@
+name: Build Pabloooo Android preview
+on:
+  push:
+    branches: [build/android-preview-ee0b5bb]
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EXPO_NO_TELEMETRY: "1"
+      EXPO_OFFLINE: "1"
+      CI: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: npm ci --include=dev
+      - run: npx expo prebuild --platform android --no-install
+      - run: node scripts/check-android.mjs
+      - name: Compile standalone release for Android phones
+        working-directory: android
+        env:
+          NODE_ENV: production
+        run: |
+          ./gradlew :app:assembleRelease --no-daemon --max-workers=3 \
+            -PreactNativeArchitectures=arm64-v8a,armeabi-v7a \
+            -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g"
+      - name: Check the preview signature, package and offline bundle
+        run: |
+          set -euo pipefail
+          cp android/app/build/outputs/apk/release/app-release.apk Pabloooo-1.0.0.apk
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$tools" verify --verbose --print-certs Pabloooo-1.0.0.apk
+          "${tools%/*}/aapt2" dump badging Pabloooo-1.0.0.apk > badging.txt
+          grep -F "package: name='com.leanstix.pabloooo'" badging.txt
+          grep 'native-code:' badging.txt
+          if grep -F 'android.permission.INTERNET' badging.txt; then exit 1; fi
+          unzip -tq Pabloooo-1.0.0.apk
+          unzip -l Pabloooo-1.0.0.apk assets/index.android.bundle
+          sha256sum Pabloooo-1.0.0.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pabloooo-1.0.0
+          path: Pabloooo-1.0.0.apk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
