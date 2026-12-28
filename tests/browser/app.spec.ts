@@ -8,7 +8,8 @@ async function pick(page: Page, label: string, value: string) {
 
 async function onboard(page: Page) {
   await page.goto('/');
-  await page.getByRole('textbox', { name: 'When does your budget month begin?' }).fill('25');
+  await page.getByRole('button', { name: 'Choose cycle start day' }).click();
+  await page.getByRole('button', { name: 'Day 25', exact: true }).click();
   await page.getByRole('button', { name: 'Let’s begin' }).click();
   await expect(page.getByRole('tab', { name: 'Home', exact: true })).toBeVisible();
 }
@@ -91,6 +92,12 @@ test('calculator result flows into entry and theme settings persist in state', a
   await page.getByRole('button', { name: 'Close', exact: true }).click();
   await page.getByRole('tab', { name: 'More', exact: true }).click();
   await page.getByRole('button', { name: 'Settings & data' }).click();
+  await page.getByRole('button', { name: 'Choose cycle start day' }).click();
+  await page.getByRole('button', { name: 'Day 31', exact: true }).click();
+  await page.getByRole('button', { name: 'Save cycle day' }).click();
+  await expect
+    .poll(() => page.evaluate(() => window.pablooooTest.state().settings.cycleStartDay))
+    .toBe(31);
   await page.getByRole('tab', { name: 'Dark', exact: true }).click();
   await expect
     .poll(() => page.evaluate(() => window.pablooooTest.state().settings.theme))

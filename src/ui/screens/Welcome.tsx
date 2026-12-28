@@ -5,23 +5,20 @@ import { Skyline, Wordmark } from '../components/Brand';
 import type { AppController } from '../../app/contracts';
 import { Text } from '../components/Text';
 import { Button } from '../components/Button';
-import { Field } from '../components/Field';
+import { CycleDay } from '../components/CycleDay';
 import { Enter } from '../components/Enter';
 import { useTheme } from '../theme/Theme';
 import { useTask } from '../hooks/useTask';
 export function Welcome({ controller }: { controller: AppController }) {
   const { colors } = useTheme();
-  const [day, setDay] = useState('1');
+  const [day, setDay] = useState(1);
   const [reminders, setReminders] = useState(true);
   const task = useTask();
   function start() {
-    const cycleStartDay = Number(day);
-    if (!/^\d{1,2}$/.test(day) || cycleStartDay < 1 || cycleStartDay > 31)
-      return task.setError('Choose a cycle start day from 1 to 31.');
     task.run(async () => {
       await controller.dispatch({
         type: 'settings.update',
-        value: { onboardingComplete: true, cycleStartDay },
+        value: { onboardingComplete: true, cycleStartDay: day },
       });
       // Completing setup does not depend on Android granting notification permission.
       // The controller presents a persistent error banner if scheduling is denied.
@@ -54,14 +51,7 @@ export function Welcome({ controller }: { controller: AppController }) {
           Track your spending, income and savings in naira. Your entries stay on this phone.
         </Text>
       </View>
-      <Field
-        label="When does your budget month begin?"
-        value={day}
-        onChangeText={setDay}
-        keyboardType="number-pad"
-        maxLength={2}
-        hint="Choose a day from 1 to 31. You can change this anytime."
-      />
+      <CycleDay value={day} onChange={setDay} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <View style={{ flex: 1, gap: 5 }}>
           <Text weight="600">Daily reminders</Text>

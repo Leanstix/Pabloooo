@@ -4,7 +4,7 @@ import type { AppController } from '../../app/contracts';
 import { Screen } from '../components/Screen';
 import { Card } from '../components/Card';
 import { Section } from '../components/Section';
-import { Field } from '../components/Field';
+import { CycleDay } from '../components/CycleDay';
 import { Button } from '../components/Button';
 import { Segmented } from '../components/Segmented';
 import { MenuRow } from '../components/MenuRow';
@@ -15,28 +15,16 @@ import { useTheme } from '../theme/Theme';
 export function Settings({ controller }: { controller: AppController }) {
   const { state } = controller;
   const { colors } = useTheme();
-  const [day, setDay] = useState(String(state.settings.cycleStartDay));
+  const [day, setDay] = useState(state.settings.cycleStartDay);
   const task = useTask();
   function saveDay() {
-    const value = Number(day);
-    if (!/^\d{1,2}$/.test(day) || !Number.isInteger(value) || value < 1 || value > 31)
-      return task.setError('Choose a day between 1 and 31.');
-    task.run(() =>
-      controller.dispatch({ type: 'settings.update', value: { cycleStartDay: value } }),
-    );
+    task.run(() => controller.dispatch({ type: 'settings.update', value: { cycleStartDay: day } }));
   }
   return (
-    <Screen title="Make yourself at home" subtitle="A few things, just the way you like them.">
+    <Screen title="Settings & data">
       <Card>
-        <Section title="Your budget rhythm" />
-        <Field
-          label="Cycle starts on day"
-          value={day}
-          onChangeText={setDay}
-          keyboardType="number-pad"
-          maxLength={2}
-          hint="1–31. Shorter months use their last day. Existing budgets remain attached to their original cycles."
-        />
+        <Section title="Budget cycle" detail="Existing budgets stay with their original cycles." />
+        <CycleDay value={day} onChange={setDay} />
         <Button label="Save cycle day" variant="secondary" onPress={saveDay} busy={task.busy} />
       </Card>
       <Card>
@@ -57,7 +45,7 @@ export function Settings({ controller }: { controller: AppController }) {
         </Text>
       </Card>
       <Card>
-        <Section title="Gentle check-ins" />
+        <Section title="Reminders" />
         <MenuRow
           title="Daily reminders"
           subtitle={`${state.settings.morningTime} and ${state.settings.eveningTime} · device time`}
@@ -78,7 +66,7 @@ export function Settings({ controller }: { controller: AppController }) {
         </Text>
       </Card>
       <Card>
-        <Section title="A shortcut that feels like you" />
+        <Section title="Home screen shortcut" />
         <MenuRow
           title="Choose a PNG shortcut icon"
           subtitle="Pin your own image to the Android home screen"
