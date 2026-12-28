@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef, useContext, useState } from 'react';
+import { FocusField } from './FormScroll';
 import { TextInput, TextInputProps, View } from 'react-native';
 import { useTheme } from '../theme/Theme';
 import { Text } from './Text';
@@ -10,6 +11,9 @@ export function Field({
   ...props
 }: TextInputProps & { label: string; error?: string; hint?: string }) {
   const { colors } = useTheme();
+  const input = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const focus = useContext(FocusField);
+  const [focused, setFocused] = useState(false);
   return (
     <View style={{ gap: 7 }}>
       <Text size={13} weight="600">
@@ -20,17 +24,30 @@ export function Field({
         placeholderTextColor={colors.muted}
         selectionColor={colors.positive}
         {...props}
+        ref={input}
+        onFocus={(event) => {
+          setFocused(true);
+          focus(input.current);
+          props.onFocus?.(event);
+        }}
+        onBlur={(event) => {
+          setFocused(false);
+          focus(null);
+          props.onBlur?.(event);
+        }}
         style={[
           {
-            backgroundColor: colors.raised,
+            backgroundColor: colors.surface,
             borderRadius: 14,
-            minHeight: 50,
+            minHeight: props.multiline ? 82 : 52,
+            maxHeight: props.multiline ? 128 : undefined,
+            textAlignVertical: props.multiline ? 'top' : 'center',
             color: colors.ink,
             paddingHorizontal: 15,
             paddingVertical: 13,
             fontSize: 16,
             borderWidth: 1,
-            borderColor: error ? colors.negative : 'transparent',
+            borderColor: error ? colors.negative : focused ? colors.ink : colors.line,
           },
           style,
         ]}

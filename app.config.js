@@ -17,6 +17,7 @@ const config = {
   android: {
     package: 'com.leanstix.pabloooo',
     versionCode: 1,
+    softwareKeyboardLayoutMode: 'resize',
     allowBackup: false,
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',

@@ -1,5 +1,6 @@
+import { FormScroll } from './FormScroll';
 import React from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, View } from 'react-native';
+import { Modal, Pressable, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '../theme/Theme';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -33,8 +34,7 @@ export function Sheet({
           onPress={onClose}
           style={{ flex: 1, minHeight: 35 }}
         />
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        <View
           style={{
             maxHeight: '92%',
             backgroundColor: colors.background,
@@ -80,13 +80,12 @@ export function Sheet({
               <Ionicons name="close" size={24} color={colors.ink} />
             </Pressable>
           </View>
-          <ScrollView
-            keyboardShouldPersistTaps="handled"
+          <FormScroll
             contentContainerStyle={{ padding: 24, paddingTop: 12, paddingBottom: 40, gap: 18 }}
           >
             {children}
-          </ScrollView>
-        </KeyboardAvoidingView>
+          </FormScroll>
+        </View>
       </View>
     </Modal>
   );

@@ -1,5 +1,6 @@
+import { FormScroll } from './FormScroll';
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 import { Text } from './Text';
 import { Enter } from './Enter';
 export function Screen({
@@ -16,9 +17,9 @@ export function Screen({
   action?: React.ReactNode;
 }) {
   return (
-    <ScrollView
+    <FormScroll
       showsVerticalScrollIndicator={false}
-      keyboardShouldPersistTaps="handled"
+
       contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 20, paddingBottom: 34, gap: 24 }}
     >
       <Enter>
@@ -49,6 +50,6 @@ export function Screen({
         </View>
       </Enter>
       {children}
-    </ScrollView>
+    </FormScroll>
   );
 }

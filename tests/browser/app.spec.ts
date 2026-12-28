@@ -141,3 +141,21 @@ test('recurring schedules save and pause without inventing expenses', async ({ p
     .toBe(false);
   expect(await page.evaluate(() => window.pablooooTest.state().transactions.length)).toBe(0);
 });
+
+test('focused inputs stay visible when a keyboard shrinks sheets and screens', async ({ page }) => {
+  await onboard(page);
+  await page.getByRole('button', { name: 'Add expense', exact: true }).click();
+  const note = page.getByRole('textbox', { name: 'Note (optional)' });
+  await note.fill('Lunch');
+  await page.setViewportSize({ width: 360, height: 380 });
+  await expect(note).toBeInViewport({ ratio: 1 });
+  await expect(note).toBeFocused();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.getByRole('tab', { name: 'Plan', exact: true }).click();
+  const extra = page.getByRole('textbox', { name: /I earn a little extra/ });
+  await extra.fill('500');
+  await page.setViewportSize({ width: 360, height: 360 });
+  await expect(extra).toBeInViewport({ ratio: 1 });
+  await expect(extra).toBeFocused();
+});

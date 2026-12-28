@@ -1,5 +1,6 @@
+import { FormScroll } from '../components/FormScroll';
 import React, { useState } from 'react';
-import { ScrollView, Switch, View } from 'react-native';
+import { Switch, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { AppController } from '../../app/contracts';
 import { Text } from '../components/Text';
@@ -28,7 +29,7 @@ export function Welcome({ controller }: { controller: AppController }) {
     });
   }
   return (
-    <ScrollView
+    <FormScroll
       contentContainerStyle={{
         padding: 28,
         paddingVertical: 40,
@@ -121,6 +122,6 @@ export function Welcome({ controller }: { controller: AppController }) {
       <Text muted size={11} style={{ textAlign: 'center' }}>
         No sign-up. No bank connection. Just your own space.
       </Text>
-    </ScrollView>
+    </FormScroll>
   );
 }
