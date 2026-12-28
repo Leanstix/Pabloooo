@@ -63,7 +63,7 @@ export function Button({
         ) : icon ? (
           <Ionicons name={icon} size={19} color={color} />
         ) : null}
-        <Text weight="700" color={color}>
+        <Text weight="700" color={color} style={{ flexShrink: 1, textAlign: 'center' }}>
           {label}
         </Text>
       </Pressable>

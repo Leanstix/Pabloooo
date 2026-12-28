@@ -190,3 +190,38 @@ test('entry calendar and clock keep the chosen local day and minute', async ({ p
     .poll(() => page.evaluate(() => window.pablooooTest.state().transactions[0]?.occurredAt))
     .toBe(await page.evaluate(() => new Date('2024-02-29T00:15:00').toISOString()));
 });
+
+test('manage income groups, find children and restore archived categories in order', async ({
+  page,
+}) => {
+  await onboard(page);
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await page.getByRole('tab', { name: 'More', exact: true }).click();
+  await button('Categories').click();
+  await page.getByRole('tab', { name: 'Income', exact: true }).click();
+  await button('New').click();
+  await page.getByRole('textbox', { name: 'Category name' }).fill('Freelance');
+  await button('Icon school').click();
+  await button('Save category').click();
+  await button('Add subcategory to Freelance').click();
+  await page.getByRole('textbox', { name: 'Category name' }).fill('Tutoring');
+  await button('Save category').click();
+  const search = page.getByRole('textbox', { name: 'Search categories' });
+  await search.fill('tutor');
+  await expect(button('Edit Salary')).toHaveCount(0);
+  await expect(button('Edit Freelance')).toBeVisible();
+  await search.fill('');
+  await page.screenshot({ path: '.expo/ui-preview/categories.png' });
+  await button('Archive Freelance').click();
+  await expect(page.getByText('Also archives Tutoring.')).toBeVisible();
+  await button('Confirm archive').click();
+  await expect(button('Restore Freelance / Tutoring')).toBeDisabled();
+  await button('Restore Freelance').click();
+  await button('Restore Freelance / Tutoring').click();
+  await expect(button('Edit Tutoring')).toBeVisible();
+  expect(
+    await page.evaluate(() =>
+      window.pablooooTest.state().categories.find((c) => c.name === 'Tutoring'),
+    ),
+  ).toMatchObject({ kind: 'income', icon: 'school', archived: false });
+});
