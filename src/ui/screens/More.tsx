@@ -16,11 +16,7 @@ export function More({
 }) {
   const { colors } = useTheme();
   return (
-    <Screen
-      eyebrow="The little extras"
-      title="Your space"
-      subtitle="Keep things organized. Make it your own."
-    >
+    <Screen title="Your space">
       <Card>
         <MenuRow
           title="Categories"
@@ -51,15 +47,11 @@ export function More({
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <Ionicons name="shield-checkmark-outline" size={27} color={colors.positive} />
           <Text size={18} weight="700">
-            A private little money journal.
+            Stored on this phone
           </Text>
         </View>
         <Text muted>
-          Your financial life stays on this device. No account to create, no bank connection to
-          manage.
-        </Text>
-        <Text size={12} muted>
-          Make a backup now and then, so your journal can come with you.
+          Your journal works offline. Export a backup before switching phones or clearing app data.
         </Text>
       </Card>
     </Screen>

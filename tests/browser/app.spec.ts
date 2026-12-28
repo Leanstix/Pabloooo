@@ -135,7 +135,7 @@ test('custom subcategories, cycle budgets and savings goals save through their e
   await page.getByRole('textbox', { name: 'Spending limit · NGN' }).fill('20000');
   await page.getByRole('button', { name: 'Save budget', exact: true }).click();
   await expect.poll(() => page.evaluate(() => window.pablooooTest.state().budgets.length)).toBe(1);
-  await page.getByRole('button', { name: 'Add things worth saving for', exact: true }).click();
+  await page.getByRole('button', { name: 'Add savings goals', exact: true }).click();
   await page.getByRole('textbox', { name: 'Goal name' }).fill('Rainy-day fund');
   await page.getByRole('textbox', { name: 'Target · NGN' }).fill('50000');
   await page.getByRole('textbox', { name: 'Already saved · NGN' }).fill('5000');
