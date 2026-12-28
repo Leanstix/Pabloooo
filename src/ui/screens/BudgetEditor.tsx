@@ -47,7 +47,7 @@ export function BudgetEditor({
       onClose={onClose}
     >
       <CategoryPicker
-        categories={controller.state.categories}
+        controller={controller}
         kind="expense"
         value={categoryId}
         onChange={setCategory}

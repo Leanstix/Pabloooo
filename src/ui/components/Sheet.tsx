@@ -32,7 +32,7 @@ export function Sheet({
         <Pressable
           accessibilityLabel="Close dialog"
           onPress={onClose}
-          style={{ flex: 1, minHeight: 35 }}
+          style={{ flex: 1, minHeight: 22 }}
         />
         <View
           style={{
@@ -54,15 +54,20 @@ export function Sheet({
           />
           <View
             style={{
-              paddingHorizontal: 24,
-              paddingTop: 16,
-              paddingBottom: 12,
+              paddingHorizontal: 20,
+              paddingTop: 8,
+              paddingBottom: 6,
               flexDirection: 'row',
               alignItems: 'center',
             }}
           >
             <View style={{ flex: 1 }}>
-              <Text size={26} weight="700" accessibilityRole="header">
+              <Text
+                size={24}
+                weight="800"
+                style={{ letterSpacing: -0.6 }}
+                accessibilityRole="header"
+              >
                 {title}
               </Text>
               {!!subtitle && (
@@ -75,13 +80,20 @@ export function Sheet({
               accessibilityRole="button"
               accessibilityLabel="Close"
               onPress={onClose}
-              style={{ height: 48, width: 48, alignItems: 'center', justifyContent: 'center' }}
+              style={{
+                backgroundColor: colors.raised,
+                borderRadius: 22,
+                height: 44,
+                width: 44,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
             >
-              <Ionicons name="close" size={24} color={colors.ink} />
+              <Ionicons name="close" size={20} color={colors.ink} />
             </Pressable>
           </View>
           <FormScroll
-            contentContainerStyle={{ padding: 24, paddingTop: 12, paddingBottom: 40, gap: 18 }}
+            contentContainerStyle={{ padding: 20, paddingTop: 10, paddingBottom: 40, gap: 15 }}
           >
             {children}
           </FormScroll>

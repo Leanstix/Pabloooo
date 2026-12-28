@@ -23,6 +23,7 @@ test('onboarding, entry validation, income and expense reconcile in the live UI'
   await page.getByRole('button', { name: 'Save entry', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Enter an amount');
   await page.getByRole('textbox', { name: 'Amount · NGN' }).fill('1250.50');
+  await page.getByRole('button', { name: 'Choose category', exact: true }).click();
   await page.getByRole('button', { name: 'Feeding', exact: true }).click();
   await page.getByRole('textbox', { name: 'Merchant or source' }).fill('Campus canteen');
   await page.getByRole('textbox', { name: 'Note (optional)' }).fill('Lunch');
@@ -32,6 +33,7 @@ test('onboarding, entry validation, income and expense reconcile in the live UI'
     .toBe(1);
   await page.getByRole('button', { name: 'Add income', exact: true }).click();
   await page.getByRole('textbox', { name: 'Amount · NGN' }).fill('10000');
+  await page.getByRole('button', { name: 'Choose category', exact: true }).click();
   await page.getByRole('button', { name: 'Salary', exact: true }).click();
   await page.getByRole('button', { name: 'Save entry', exact: true }).click();
   await expect
@@ -116,6 +118,8 @@ test('custom subcategories, cycle budgets and savings goals save through their e
   await page.getByRole('textbox', { name: 'Expected cycle income · NGN' }).fill('100000');
   await page.getByRole('button', { name: 'Update plan', exact: true }).click();
   await page.getByRole('button', { name: 'Add category budgets', exact: true }).click();
+  await page.getByRole('button', { name: 'Choose category', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Find a category' }).fill('campus');
   await page.getByRole('button', { name: 'Feeding / Campus meals', exact: true }).click();
   await page.getByRole('textbox', { name: 'Spending limit · NGN' }).fill('20000');
   await page.getByRole('button', { name: 'Save budget', exact: true }).click();
@@ -143,6 +147,7 @@ test('recurring schedules save and pause without inventing expenses', async ({ p
   await page.getByRole('button', { name: 'New', exact: true }).click();
   await page.getByRole('textbox', { name: 'Name', exact: true }).fill('Internet subscription');
   await page.getByRole('textbox', { name: 'Amount · NGN' }).fill('5000');
+  await page.getByRole('button', { name: 'Choose category', exact: true }).click();
   await page.getByRole('button', { name: 'Utilities', exact: true }).click();
   await pick(page, 'Next due date', '2028-02-29');
   await page.getByRole('button', { name: 'Save recurring entry', exact: true }).click();
@@ -182,6 +187,7 @@ test('entry calendar and clock keep the chosen local day and minute', async ({ p
   await onboard(page);
   await page.getByRole('button', { name: 'Add expense', exact: true }).click();
   await page.getByRole('textbox', { name: 'Amount · NGN' }).fill('450');
+  await page.getByRole('button', { name: 'Choose category', exact: true }).click();
   await page.getByRole('button', { name: 'Feeding', exact: true }).click();
   await pick(page, 'Date', '2024-02-29');
   await pick(page, 'Time', '00:15');
@@ -224,4 +230,29 @@ test('manage income groups, find children and restore archived categories in ord
       window.pablooooTest.state().categories.find((c) => c.name === 'Tutoring'),
     ),
   ).toMatchObject({ kind: 'income', icon: 'school', archived: false });
+});
+
+test('create a category while entering a payment without losing the draft', async ({ page }) => {
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await onboard(page);
+  await button('Add expense').click();
+  await page.getByRole('textbox', { name: 'Amount · NGN' }).fill('8500');
+  await page.getByRole('textbox', { name: 'Merchant or source' }).fill('Tech hub');
+  await button('Choose category').click();
+  await button('Create category').click();
+  await page.getByRole('textbox', { name: 'Category name' }).fill('Workspace');
+  await button('Save category').click();
+  await expect(page.getByText('Workspace', { exact: true })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Amount · NGN' })).toHaveValue('8500');
+  await page.screenshot({ path: '.expo/ui-preview/entry.png' });
+  await button('Save entry').click();
+  await expect
+    .poll(() => page.evaluate(() => window.pablooooTest.state().transactions.length))
+    .toBe(1);
+  const state = await page.evaluate(() => window.pablooooTest.state());
+  expect(state.transactions[0]).toMatchObject({
+    merchant: 'Tech hub',
+    categoryId: state.categories.find((c) => c.name === 'Workspace')?.id,
+    amountKobo: 850000,
+  });
 });

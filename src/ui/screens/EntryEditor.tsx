@@ -66,19 +66,11 @@ export function EntryEditor({
     );
   }
   return (
-    <Sheet
-      title={draft?.transaction ? 'Entry details' : 'A little check-in'}
-      subtitle={
-        draft?.transaction
-          ? 'Review or edit this transaction'
-          : 'Every entry brings a little more clarity.'
-      }
-      visible={!!draft}
-      onClose={onClose}
-    >
+    <Sheet title={tx ? 'Edit entry' : 'New entry'} visible={!!draft} onClose={onClose}>
       <Segmented
         value={kind}
         onChange={(value) => {
+          if (value === kind) return;
           setKind(value);
           setCategory('');
         }}
@@ -90,7 +82,10 @@ export function EntryEditor({
       <Field
         label="Amount · NGN"
         value={amount}
-        onChangeText={setAmount}
+        onChangeText={(v) => {
+          task.setError('');
+          setAmount(v);
+        }}
         keyboardType="decimal-pad"
         placeholder="0.00"
         style={{ fontSize: 34, fontWeight: '700', minHeight: 76 }}
@@ -99,14 +94,17 @@ export function EntryEditor({
         label="Merchant or source"
         value={merchant}
         onChangeText={setMerchant}
-        placeholder={kind === 'expense' ? 'e.g. Grocery store' : 'e.g. Salary'}
+        placeholder={kind === 'expense' ? 'e.g. Campus canteen' : 'e.g. Client payment'}
         maxLength={120}
       />
       <CategoryPicker
-        categories={controller.state.categories}
+        controller={controller}
         kind={kind}
         value={categoryId}
-        onChange={setCategory}
+        onChange={(v) => {
+          task.setError('');
+          setCategory(v);
+        }}
       />
       {suggested && suggested !== categoryId && (
         <Button

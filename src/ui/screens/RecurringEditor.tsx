@@ -68,6 +68,7 @@ export function RecurringEditor({
       <Segmented
         value={kind}
         onChange={(value) => {
+          if (value === kind) return;
           setKind(value);
           setCategory('');
         }}
@@ -83,7 +84,7 @@ export function RecurringEditor({
         keyboardType="decimal-pad"
       />
       <CategoryPicker
-        categories={controller.state.categories}
+        controller={controller}
         kind={kind}
         value={categoryId}
         onChange={setCategory}
