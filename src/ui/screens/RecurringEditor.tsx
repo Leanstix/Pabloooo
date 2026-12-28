@@ -1,3 +1,4 @@
+import { DateField } from '../components/DateField';
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import type { AppController } from '../../app/contracts';
@@ -52,7 +53,7 @@ export function RecurringEditor({
   }
   return (
     <Sheet
-      title={rule ? 'Edit recurring entry' : 'The regular things'}
+      title={rule ? 'Edit recurring entry' : 'New recurring entry'}
       subtitle="Track what repeats. Confirm each payment when it happens."
       visible
       onClose={onClose}
@@ -67,6 +68,7 @@ export function RecurringEditor({
       <Segmented
         value={kind}
         onChange={(value) => {
+          if (value === kind) return;
           setKind(value);
           setCategory('');
         }}
@@ -82,7 +84,7 @@ export function RecurringEditor({
         keyboardType="decimal-pad"
       />
       <CategoryPicker
-        categories={controller.state.categories}
+        controller={controller}
         kind={kind}
         value={categoryId}
         onChange={setCategory}
@@ -100,7 +102,7 @@ export function RecurringEditor({
           />
         ))}
       </View>
-      <Field label="Next due date" value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" />
+      <DateField label="Next due date" value={date} onChange={setDate} />
       {!!task.error && <Text accessibilityRole="alert">{task.error}</Text>}
       <Button label="Save recurring entry" onPress={save} busy={task.busy} />
       {rule && (

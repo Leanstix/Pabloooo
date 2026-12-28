@@ -41,13 +41,13 @@ export function BudgetEditor({
   }
   return (
     <Sheet
-      title={budget ? 'Adjust your budget' : 'Give spending a boundary'}
+      title={budget ? 'Edit budget' : 'New budget'}
       subtitle="A category limit for your current budget cycle."
       visible
       onClose={onClose}
     >
       <CategoryPicker
-        categories={controller.state.categories}
+        controller={controller}
         kind="expense"
         value={categoryId}
         onChange={setCategory}

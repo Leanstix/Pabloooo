@@ -35,10 +35,14 @@ export function Segmented<T extends string>({
             alignItems: 'center',
             justifyContent: 'center',
             borderRadius: 12,
-            backgroundColor: option.value === value ? colors.surface : 'transparent',
+            backgroundColor: option.value === value ? colors.ink : 'transparent',
           }}
         >
-          <Text weight="600" size={14} muted={option.value !== value}>
+          <Text
+            weight="600"
+            size={14}
+            color={option.value === value ? colors.background : colors.muted}
+          >
             {option.label}
           </Text>
         </Pressable>

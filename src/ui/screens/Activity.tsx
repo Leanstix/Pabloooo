@@ -35,9 +35,8 @@ export function Activity({
     .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt));
   return (
     <Screen
-      eyebrow="The everyday ledger"
       title="Activity"
-      subtitle="A clear view of every little thing."
+
       action={<Button label="Add" icon="add" onPress={() => add({})} />}
     >
       <Field
@@ -46,7 +45,7 @@ export function Activity({
         value={search}
         onChangeText={setSearch}
       />
-      <View style={{ flexDirection: 'row', gap: 8 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
         {[
           { label: 'All entries', value: 'all' },
           { label: 'Money out', value: 'expense' },

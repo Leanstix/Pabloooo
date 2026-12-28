@@ -1,5 +1,6 @@
+import { FormScroll } from './FormScroll';
 import React from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, View } from 'react-native';
+import { Modal, Pressable, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '../theme/Theme';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -31,10 +32,9 @@ export function Sheet({
         <Pressable
           accessibilityLabel="Close dialog"
           onPress={onClose}
-          style={{ flex: 1, minHeight: 35 }}
+          style={{ flex: 1, minHeight: 22 }}
         />
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        <View
           style={{
             maxHeight: '92%',
             backgroundColor: colors.background,
@@ -54,15 +54,20 @@ export function Sheet({
           />
           <View
             style={{
-              paddingHorizontal: 24,
-              paddingTop: 16,
-              paddingBottom: 12,
+              paddingHorizontal: 20,
+              paddingTop: 8,
+              paddingBottom: 6,
               flexDirection: 'row',
               alignItems: 'center',
             }}
           >
             <View style={{ flex: 1 }}>
-              <Text size={26} weight="700" accessibilityRole="header">
+              <Text
+                size={24}
+                weight="800"
+                style={{ letterSpacing: -0.6 }}
+                accessibilityRole="header"
+              >
                 {title}
               </Text>
               {!!subtitle && (
@@ -75,18 +80,24 @@ export function Sheet({
               accessibilityRole="button"
               accessibilityLabel="Close"
               onPress={onClose}
-              style={{ height: 48, width: 48, alignItems: 'center', justifyContent: 'center' }}
+              style={{
+                backgroundColor: colors.raised,
+                borderRadius: 22,
+                height: 44,
+                width: 44,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
             >
-              <Ionicons name="close" size={24} color={colors.ink} />
+              <Ionicons name="close" size={20} color={colors.ink} />
             </Pressable>
           </View>
-          <ScrollView
-            keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{ padding: 24, paddingTop: 12, paddingBottom: 40, gap: 18 }}
+          <FormScroll
+            contentContainerStyle={{ padding: 20, paddingTop: 10, paddingBottom: 40, gap: 15 }}
           >
             {children}
-          </ScrollView>
-        </KeyboardAvoidingView>
+          </FormScroll>
+        </View>
       </View>
     </Modal>
   );

@@ -9,7 +9,7 @@ const tabs: { id: Tab; label: string; icon: IconName; selectedIcon: IconName }[]
   { id: 'home', label: 'Home', icon: 'home-outline', selectedIcon: 'home' },
   { id: 'activity', label: 'Activity', icon: 'receipt-outline', selectedIcon: 'receipt' },
   { id: 'insights', label: 'Insights', icon: 'bar-chart-outline', selectedIcon: 'bar-chart' },
-  { id: 'plan', label: 'Plan', icon: 'leaf-outline', selectedIcon: 'leaf' },
+  { id: 'plan', label: 'Plan', icon: 'flag-outline', selectedIcon: 'flag' },
   { id: 'more', label: 'More', icon: 'grid-outline', selectedIcon: 'grid' },
 ];
 export function TabBar({ tab, onChange }: { tab: Tab; onChange: (tab: Tab) => void }) {

@@ -37,11 +37,7 @@ export function Planner({ controller }: { controller: AppController }) {
   }
   return (
     <>
-      <Screen
-        eyebrow="Make room for what matters"
-        title="Plan ahead"
-        subtitle="A little intention goes a long way."
-      >
+      <Screen title="Plan ahead">
         <Card>
           <Section
             title="This cycle’s plan"
@@ -93,7 +89,7 @@ export function Planner({ controller }: { controller: AppController }) {
               ))
             ) : (
               <EmptyState
-                title="Set a gentle boundary"
+                title="No category limits yet"
                 body="Choose a spending limit for a category this cycle."
                 action="Create a budget"
                 onPress={() => setBudget('new')}
@@ -102,14 +98,14 @@ export function Planner({ controller }: { controller: AppController }) {
           </Card>
         </View>
         <View style={{ gap: 14 }}>
-          <Section title="Things worth saving for" action="Add" onPress={() => setGoal('new')} />
+          <Section title="Savings goals" action="Add" onPress={() => setGoal('new')} />
           <Card>
             {state.goals.length ? (
               state.goals.map((g) => <GoalCard key={g.id} goal={g} onPress={() => setGoal(g)} />)
             ) : (
               <EmptyState
-                title="What’s your next little dream?"
-                body="A rainy-day fund or something just for you."
+                title="No goals yet"
+                body="Set a target and track how much you’ve saved."
                 action="Create a goal"
                 onPress={() => setGoal('new')}
               />

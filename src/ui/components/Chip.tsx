@@ -21,7 +21,8 @@ export function Chip({
       style={{
         minHeight: 44,
         justifyContent: 'center',
-        paddingHorizontal: 16,
+        maxWidth: '100%',
+        paddingHorizontal: 13,
         borderRadius: 30,
         backgroundColor: active ? colors.ink : colors.raised,
       }}

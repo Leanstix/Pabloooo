@@ -1,8 +1,9 @@
 import React from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { AppController } from '../../app/contracts';
 import { cycleRange, formatMoney, summarize, plan } from '../../domain';
+import { Wordmark } from '../components/Brand';
 import { Screen } from '../components/Screen';
 import { BalanceCard } from '../components/BalanceCard';
 import { QuickActions } from '../components/QuickActions';
@@ -39,21 +40,15 @@ export function Dashboard({
     .slice(0, 4);
   return (
     <Screen
-      eyebrow="Your money, a little clearer"
-      title="Hello, you."
+      title={<Wordmark />}
       action={
-        <View
-          style={{
-            width: 46,
-            height: 46,
-            borderRadius: 18,
-            backgroundColor: colors.accent,
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Ionicons name="leaf" size={23} color={colors.accentInk} />
-        </View>
+        <Text size={13} muted weight="600">
+          {new Date().toLocaleDateString('en-NG', {
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short',
+          })}
+        </Text>
       }
     >
       <Enter delay={40}>
@@ -72,33 +67,41 @@ export function Dashboard({
         />
       </Enter>
       <Enter delay={140}>
-        <Card style={{ backgroundColor: colors.raised, borderWidth: 0 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-            <Ionicons name="sunny-outline" size={26} color={colors.positive} />
-            <View style={{ flex: 1, gap: 3 }}>
-              <Text weight="600">A little room to breathe</Text>
-              <Text muted size={12}>
-                {state.settings.plannedIncomeKobo > 0
-                  ? `${formatMoney(projection.dailyAvailableKobo)} available per day · ${projection.daysRemaining} days left`
-                  : 'Set your expected income to find your daily spending room.'}
-              </Text>
-            </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Plan ahead"
+          onPress={planner}
+          style={({ pressed }) => ({
+            opacity: pressed ? 0.75 : 1,
+            backgroundColor: colors.raised,
+            borderRadius: 18,
+            flexDirection: 'row',
+            alignItems: 'center',
+            padding: 16,
+            gap: 12,
+          })}
+        >
+          <Ionicons name="pie-chart-outline" size={24} color={colors.ink} />
+          <View style={{ flex: 1, gap: 3 }}>
+            <Text weight="700">
+              {!projection.plannedIncomeKobo
+                ? 'Set your income'
+                : projection.remainingKobo < 0
+                  ? formatMoney(-projection.remainingKobo) + ' over plan'
+                  : formatMoney(projection.dailyAvailableKobo) + ' per day'}
+            </Text>
+            <Text size={12} muted>
+              {projection.plannedIncomeKobo
+                ? 'After scheduled bills · ' + projection.daysRemaining + ' days left'
+                : 'See how much you can spend each day.'}
+            </Text>
           </View>
-          <Section
-            title="Your next move"
-            action="Plan ahead"
-            onPress={planner}
-            detail={
-              projection.remainingKobo < 0
-                ? 'Your current plan is over budget.'
-                : 'Small choices, steadier days.'
-            }
-          />
-        </Card>
+          <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+        </Pressable>
       </Enter>
-      <View style={{ gap: 12 }}>
+      <View style={{ gap: 4 }}>
         <Section title="Recent activity" action="See all" onPress={activity} />
-        <Card style={{ paddingVertical: 8 }}>
+        <Card style={{ paddingVertical: 6, gap: 0 }}>
           {entries.length ? (
             entries.map((item) => (
               <TransactionRow
@@ -110,17 +113,15 @@ export function Dashboard({
             ))
           ) : (
             <EmptyState
-              title="Start with one entry"
-              body="A coffee, a payday, a little grocery run. Your money story starts here."
+              icon="receipt-outline"
+              title="No entries yet"
+              body="Record a transfer, lunch or your latest payday."
               action="Add your first entry"
               onPress={() => add({ kind: 'expense' })}
             />
           )}
         </Card>
       </View>
-      <Text size={11} muted style={{ textAlign: 'center', letterSpacing: 0.5 }}>
-        PABLOOOO · MADE FOR YOUR EVERYDAY
-      </Text>
     </Screen>
   );
 }

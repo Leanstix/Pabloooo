@@ -14,6 +14,7 @@ await build({
   jsx: 'automatic',
   define: { 'process.env.NODE_ENV': '"development"', __DEV__: 'true' },
   alias: {
+    '@react-native-community/datetimepicker': resolve('tests/browser/picker-adapter.ts'),
     'react-native': 'react-native-web',
     'react-native-svg': resolve('node_modules/react-native-svg/lib/module/elements.web.js'),
     'expo-status-bar': resolve('tests/browser/status-bar.ts'),
@@ -22,7 +23,7 @@ await build({
     '@react-native/assets-registry/registry': resolve('tests/browser/asset-registry.ts'),
   },
   resolveExtensions: ['.web.tsx', '.web.ts', '.web.js', '.tsx', '.ts', '.js', '.json'],
-  loader: { '.ttf': 'dataurl', '.png': 'dataurl', '.js': 'jsx' },
+  loader: { '.ttf': 'dataurl', '.png': 'dataurl', '.jpg': 'dataurl', '.js': 'jsx' },
   plugins: [
     {
       name: 'no-native-svg-audio-in-ui-harness',

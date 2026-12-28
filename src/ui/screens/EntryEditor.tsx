@@ -1,3 +1,4 @@
+import { DateField } from '../components/DateField';
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import type { AppController } from '../../app/contracts';
@@ -45,7 +46,7 @@ export function EntryEditor({
       return task.setError('Enter an amount greater than ₦0, with at most two decimal places.');
     if (!categoryId) return task.setError('Choose a category for this entry.');
     if (!validDate(date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time))
-      return task.setError('Use a valid date (YYYY-MM-DD) and time (HH:MM).');
+      return task.setError('Choose a valid date and time.');
     task.run(
       () =>
         controller.dispatch({
@@ -65,19 +66,11 @@ export function EntryEditor({
     );
   }
   return (
-    <Sheet
-      title={draft?.transaction ? 'Entry details' : 'A little check-in'}
-      subtitle={
-        draft?.transaction
-          ? 'Review or edit this transaction'
-          : 'Every entry brings a little more clarity.'
-      }
-      visible={!!draft}
-      onClose={onClose}
-    >
+    <Sheet title={tx ? 'Edit entry' : 'New entry'} visible={!!draft} onClose={onClose}>
       <Segmented
         value={kind}
         onChange={(value) => {
+          if (value === kind) return;
           setKind(value);
           setCategory('');
         }}
@@ -89,7 +82,10 @@ export function EntryEditor({
       <Field
         label="Amount · NGN"
         value={amount}
-        onChangeText={setAmount}
+        onChangeText={(v) => {
+          task.setError('');
+          setAmount(v);
+        }}
         keyboardType="decimal-pad"
         placeholder="0.00"
         style={{ fontSize: 34, fontWeight: '700', minHeight: 76 }}
@@ -98,14 +94,17 @@ export function EntryEditor({
         label="Merchant or source"
         value={merchant}
         onChangeText={setMerchant}
-        placeholder={kind === 'expense' ? 'e.g. Grocery store' : 'e.g. Salary'}
+        placeholder={kind === 'expense' ? 'e.g. Campus canteen' : 'e.g. Client payment'}
         maxLength={120}
       />
       <CategoryPicker
-        categories={controller.state.categories}
+        controller={controller}
         kind={kind}
         value={categoryId}
-        onChange={setCategory}
+        onChange={(v) => {
+          task.setError('');
+          setCategory(v);
+        }}
       />
       {suggested && suggested !== categoryId && (
         <Button
@@ -117,22 +116,10 @@ export function EntryEditor({
       )}
       <View style={{ flexDirection: 'row', gap: 12 }}>
         <View style={{ flex: 1 }}>
-          <Field
-            label="Date"
-            value={date}
-            onChangeText={setDate}
-            placeholder="YYYY-MM-DD"
-            keyboardType="numbers-and-punctuation"
-          />
+          <DateField label="Date" value={date} onChange={setDate} />
         </View>
-        <View style={{ width: 100 }}>
-          <Field
-            label="Time"
-            value={time}
-            onChangeText={setTime}
-            placeholder="HH:MM"
-            keyboardType="numbers-and-punctuation"
-          />
+        <View style={{ width: 110 }}>
+          <DateField label="Time" value={time} onChange={setTime} mode="time" />
         </View>
       </View>
       <Field

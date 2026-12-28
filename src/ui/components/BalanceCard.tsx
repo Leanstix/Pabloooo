@@ -1,10 +1,11 @@
 import React from 'react';
 import { View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { formatMoney } from '../../domain';
 import { Text } from './Text';
+import { Skyline } from './Brand';
 import { useTheme } from '../theme/Theme';
+
 export function BalanceCard({
   balance,
   income,
@@ -18,79 +19,58 @@ export function BalanceCard({
 }) {
   const { colors } = useTheme();
   return (
-    <LinearGradient
-      colors={[colors.hero, '#2A5740']}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={{ padding: 24, borderRadius: 28, gap: 22, overflow: 'hidden' }}
-    >
-      <View
-        pointerEvents="none"
-        style={{
-          position: 'absolute',
-          right: -48,
-          top: -62,
-          width: 200,
-          height: 200,
-          borderRadius: 100,
-          borderWidth: 35,
-          borderColor: 'rgba(198,243,107,.07)',
-        }}
-      />
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Text size={13} color="#C5D7CB">
+    <View style={{ borderRadius: 24, overflow: 'hidden', backgroundColor: colors.hero }}>
+      <Skyline style={{ minHeight: 148, justifyContent: 'center' }}>
+        <Text size={13} color="#ECEAFB" weight="500">
           Cycle balance
         </Text>
-        <View
-          style={{
-            flexDirection: 'row',
-            gap: 5,
-            alignItems: 'center',
-            backgroundColor: 'rgba(255,255,255,.09)',
-            padding: 7,
-            borderRadius: 20,
-          }}
-        >
-          <Ionicons name="shield-checkmark-outline" size={12} color="#C6F36B" />
-          <Text size={10} color="#DDEAD9">
-            ON DEVICE
-          </Text>
-        </View>
-      </View>
-      <View style={{ gap: 5 }}>
         <Text
-          size={37}
-          weight="700"
-          color={colors.heroText}
+          size={36}
+          weight="800"
           adjustsFontSizeToFit
           numberOfLines={1}
-          style={{ letterSpacing: -1.4 }}
+          color={colors.heroText}
+          style={{ letterSpacing: -1, marginRight: 30, fontVariant: ['tabular-nums'] }}
         >
           {formatMoney(balance)}
         </Text>
-        <Text size={12} color="#B6CBBB">
+        <Text size={13} weight="600" color="#FFE188">
           {period}
         </Text>
-      </View>
-      <View style={{ height: 1, backgroundColor: 'rgba(255,255,255,.13)' }} />
-      <View style={{ flexDirection: 'row', gap: 20 }}>
+      </Skyline>
+      <View style={{ flexDirection: 'row', paddingVertical: 16 }}>
         {[
-          { label: 'Money in', value: income, icon: 'arrow-down' as const },
-          { label: 'Money out', value: spending, icon: 'arrow-up' as const },
-        ].map((item) => (
-          <View key={item.label} style={{ flex: 1, gap: 7 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <Ionicons name={item.icon} size={14} color="#C6F36B" />
-              <Text size={12} color="#C5D7CB">
+          { label: 'Money in', value: income, icon: 'arrow-down' as const, color: '#76E5C2' },
+          { label: 'Money out', value: spending, icon: 'arrow-up' as const, color: '#FFB398' },
+        ].map((item, i) => (
+          <View
+            key={item.label}
+            style={{
+              flex: 1,
+              paddingHorizontal: 18,
+              gap: 4,
+              borderLeftWidth: i,
+              borderColor: '#454568',
+            }}
+          >
+            <View style={{ flexDirection: 'row', gap: 5, alignItems: 'center' }}>
+              <Ionicons name={item.icon} size={15} color={item.color} />
+              <Text color="#D9D8ED" size={12}>
                 {item.label}
               </Text>
             </View>
-            <Text size={19} weight="600" color="#F3F6EB" adjustsFontSizeToFit numberOfLines={1}>
+            <Text
+              color={colors.heroText}
+              size={18}
+              weight="700"
+              adjustsFontSizeToFit
+              numberOfLines={1}
+            >
               {formatMoney(item.value)}
             </Text>
           </View>
         ))}
       </View>
-    </LinearGradient>
+    </View>
   );
 }

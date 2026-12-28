@@ -7,7 +7,7 @@ import { Text } from './Text';
 export function EmptyState({
   title,
   body,
-  icon = 'leaf-outline',
+  icon = 'albums-outline',
   action,
   onPress,
 }: {

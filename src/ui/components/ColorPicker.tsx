@@ -15,8 +15,8 @@ export function ColorPicker({
       <Text size={13} weight="600">
         Category color
       </Text>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-        {categoryColors.map((color) => (
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+        {Array.from(new Set([...categoryColors, value])).map((color) => (
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={`Color ${color}`}
