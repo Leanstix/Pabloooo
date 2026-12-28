@@ -43,6 +43,8 @@ test('onboarding, entry validation, income and expense reconcile in the live UI'
   );
   await expect(page.getByText('₦8,749.50', { exact: true })).toBeVisible();
   await page.screenshot({ path: '.expo/ui-preview/home-populated.png' });
+  await page.getByRole('button', { name: 'Plan ahead', exact: true }).click();
+  await expect(page.getByText('This cycle’s plan')).toBeVisible();
   expect(errors).toEqual([]);
 });
 

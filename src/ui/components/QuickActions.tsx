@@ -14,8 +14,18 @@ export function QuickActions({
 }) {
   const { colors } = useTheme();
   const actions = [
-    { label: 'Add expense', icon: 'arrow-up' as const, action: expense, color: colors.accent },
-    { label: 'Add income', icon: 'arrow-down' as const, action: income, color: colors.violet },
+    {
+      label: 'Add expense',
+      icon: 'arrow-up-outline' as const,
+      action: expense,
+      color: colors.accent,
+    },
+    {
+      label: 'Add income',
+      icon: 'arrow-down-outline' as const,
+      action: income,
+      color: colors.violet,
+    },
     {
       label: 'Calculate',
       icon: 'calculator-outline' as const,
@@ -31,16 +41,17 @@ export function QuickActions({
           accessibilityRole="button"
           accessibilityLabel={item.label}
           onPress={item.action}
-          style={{
+          style={({ pressed }) => ({
+            opacity: pressed ? 0.65 : 1,
             flex: 1,
             alignItems: 'center',
-            paddingVertical: 16,
+            paddingVertical: 12,
             backgroundColor: colors.surface,
-            borderRadius: 22,
-            gap: 10,
+            borderRadius: 18,
+            gap: 8,
             borderColor: colors.line,
             borderWidth: 1,
-          }}
+          })}
         >
           <View
             style={{
@@ -58,7 +69,7 @@ export function QuickActions({
               color={item.label === 'Add expense' ? colors.accentInk : colors.ink}
             />
           </View>
-          <Text size={11} weight="600">
+          <Text size={12} weight="600">
             {item.label}
           </Text>
         </Pressable>
