@@ -23,7 +23,7 @@ await build({
     '@react-native/assets-registry/registry': resolve('tests/browser/asset-registry.ts'),
   },
   resolveExtensions: ['.web.tsx', '.web.ts', '.web.js', '.tsx', '.ts', '.js', '.json'],
-  loader: { '.ttf': 'dataurl', '.png': 'dataurl', '.js': 'jsx' },
+  loader: { '.ttf': 'dataurl', '.png': 'dataurl', '.jpg': 'dataurl', '.js': 'jsx' },
   plugins: [
     {
       name: 'no-native-svg-audio-in-ui-harness',

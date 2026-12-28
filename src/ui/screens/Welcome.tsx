@@ -1,7 +1,7 @@
 import { FormScroll } from '../components/FormScroll';
 import React, { useState } from 'react';
 import { Switch, View } from 'react-native';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { Skyline, Wordmark } from '../components/Brand';
 import type { AppController } from '../../app/contracts';
 import { Text } from '../components/Text';
 import { Button } from '../components/Button';
@@ -31,63 +31,27 @@ export function Welcome({ controller }: { controller: AppController }) {
   return (
     <FormScroll
       contentContainerStyle={{
-        padding: 28,
-        paddingVertical: 40,
-        gap: 26,
+        padding: 20,
+        paddingVertical: 26,
+        gap: 22,
         flexGrow: 1,
         justifyContent: 'center',
       }}
     >
-      <Enter>
-        <View style={{ height: 188, justifyContent: 'center', alignItems: 'center' }}>
-          <View
-            style={{
-              width: 170,
-              height: 170,
-              borderRadius: 85,
-              backgroundColor: colors.raised,
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <View
-              style={{
-                width: 110,
-                height: 110,
-                borderRadius: 38,
-                backgroundColor: colors.accent,
-                transform: [{ rotate: '-12deg' }],
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Ionicons name="leaf" size={54} color={colors.accentInk} />
-            </View>
-          </View>
-          <View
-            style={{
-              position: 'absolute',
-              right: 20,
-              top: 20,
-              backgroundColor: colors.violet,
-              borderRadius: 18,
-              padding: 12,
-            }}
-          >
-            <Text size={22}>₦</Text>
-          </View>
-        </View>
+      <Enter style={{ borderRadius: 24, overflow: 'hidden' }}>
+        <Skyline style={{ minHeight: 188, justifyContent: 'space-between' }}>
+          <Wordmark inverse />
+          <Text color="#FFDA61" size={12} weight="700" style={{ letterSpacing: 1.6 }}>
+            NAIRA JOURNAL
+          </Text>
+        </Skyline>
       </Enter>
-      <View style={{ gap: 12 }}>
-        <Text weight="700" size={13} muted style={{ letterSpacing: 3 }}>
-          PABLOOOO
+      <View style={{ gap: 8 }}>
+        <Text weight="800" size={32} style={{ letterSpacing: -1 }}>
+          Set up your journal
         </Text>
-        <Text size={40} weight="800" style={{ letterSpacing: -1.4 }}>
-          A little clarity.{`\n`}A little more you.
-        </Text>
-        <Text muted size={16}>
-          Make sense of your money, one everyday moment at a time. Private, offline, and made for
-          naira.
+        <Text muted>
+          Track your spending, income and savings in naira. Your entries stay on this phone.
         </Text>
       </View>
       <Field
@@ -100,7 +64,7 @@ export function Welcome({ controller }: { controller: AppController }) {
       />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <View style={{ flex: 1, gap: 5 }}>
-          <Text weight="600">A morning and evening check-in</Text>
+          <Text weight="600">Daily reminders</Text>
           <Text size={12} muted>
             08:00 and 20:00 · Android will ask for notification permission.
           </Text>
@@ -120,7 +84,7 @@ export function Welcome({ controller }: { controller: AppController }) {
       )}
       <Button label="Let’s begin" icon="arrow-forward" onPress={start} busy={task.busy} />
       <Text muted size={11} style={{ textAlign: 'center' }}>
-        No sign-up. No bank connection. Just your own space.
+        Works offline without a bank connection.
       </Text>
     </FormScroll>
   );

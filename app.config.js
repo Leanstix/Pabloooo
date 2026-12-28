@@ -21,7 +21,7 @@ const config = {
     allowBackup: false,
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
-      backgroundColor: '#102C2A',
+      backgroundColor: '#17163F',
     },
     blockedPermissions: [
       'android.permission.INTERNET',

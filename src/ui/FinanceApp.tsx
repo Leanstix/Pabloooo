@@ -1,3 +1,4 @@
+import { Backdrop } from './components/Brand';
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, BackHandler, Pressable, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -74,6 +75,7 @@ function FinanceShell({ controller }: { controller: AppController }) {
   else content = <More navigate={setPage} calculator={() => setCalculator(true)} />;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+      <Backdrop />
       <StatusBar style={dark ? 'light' : 'dark'} />
       {page && (
         <Pressable
