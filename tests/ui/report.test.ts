@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { initialState } from '../../src/domain';
-import { prepareReport } from '../../src/ui/report';
+import { prepareReport, shiftPeriod } from '../../src/ui/report';
 import type { ReportInputs } from '../../src/ui/report';
 
 const state = initialState('report-test', '2026-10-26T12:00:00.000Z');
@@ -75,4 +75,14 @@ describe('safe report view preparation', () => {
     if (result.ok)
       expect(result.points.map((point) => point.key)).toEqual(['2024-02-28', '2024-02-29']);
   });
+});
+
+it('navigates by the chosen calendar unit, respecting leap years and supported boundaries', () => {
+  expect(shiftPeriod('2024-01-31', 'month', 1)).toBe('2024-02-29');
+  expect(shiftPeriod('2024-02-29', 'year', 1)).toBe('2025-02-28');
+  expect(shiftPeriod('2026-12-30', 'quarter', 1)).toBe('2027-03-30');
+  expect(shiftPeriod('2026-01-01', 'week', -1)).toBe('2025-12-25');
+  expect(shiftPeriod('9999-12-31', 'day', 1)).toBeNull();
+  expect(shiftPeriod('0001-01-01', 'month', -1)).toBeNull();
+  expect(shiftPeriod('2026-12-28', 'custom', 1)).toBeNull();
 });

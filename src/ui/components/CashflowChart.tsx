@@ -20,7 +20,7 @@ export function CashflowChart({
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const selectedIndex = selectedInterval(points, selectedKey);
   const selected = points[selectedIndex];
-  const max = Math.max(100, ...points.flatMap((point) => [point.incomeKobo, point.expenseKobo]));
+  const max = Math.max(1, ...points.flatMap((point) => [point.incomeKobo, point.expenseKobo]));
   const left = 50;
   const plotWidth = Math.max(50, width - left);
   const step = plotWidth / Math.max(points.length, 1);
@@ -37,7 +37,7 @@ export function CashflowChart({
       onLayout={(event) => setWidth(Math.max(100, event.nativeEvent.layout.width))}
     >
       <Text size={11} muted>
-        Tap an interval to explore exact amounts.
+        Tap a bar or use the arrows for exact amounts.
       </Text>
       <Enter key={rangeKey}>
         <Svg accessible={false} width={width} height={170}>
@@ -91,7 +91,7 @@ export function CashflowChart({
                   width={bar}
                   height={expenseHeight}
                   rx={Math.min(3, bar / 2)}
-                  fill={colors.violet}
+                  fill={colors.negative}
                 />
                 {index % Math.ceil(points.length / 6) === 0 && (
                   <SvgText x={x} y={154} fill={colors.muted} fontSize={10} textAnchor="middle">
@@ -114,7 +114,7 @@ export function CashflowChart({
       <View style={{ flexDirection: 'row', gap: 18, justifyContent: 'center' }}>
         {[
           { label: 'Income', color: colors.positive },
-          { label: 'Spending', color: colors.violet },
+          { label: 'Spending', color: colors.negative },
         ].map((item) => (
           <View key={item.label} style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
             <View style={{ width: 8, height: 8, borderRadius: 3, backgroundColor: item.color }} />

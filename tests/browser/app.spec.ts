@@ -47,6 +47,10 @@ test('onboarding, entry validation, income and expense reconcile in the live UI'
   await page.screenshot({ path: '.expo/ui-preview/home-populated.png' });
   await page.getByRole('button', { name: 'Plan ahead', exact: true }).click();
   await expect(page.getByText('This cycle’s plan')).toBeVisible();
+  await page.getByRole('tab', { name: 'Insights', exact: true }).click();
+  await expect(page.getByText('12.5% of recorded income spent.')).toBeVisible();
+  await expect(page.getByText(/100.0% of spending/)).toBeVisible();
+  await page.screenshot({ path: '.expo/ui-preview/report.png' });
   expect(errors).toEqual([]);
 });
 
@@ -255,4 +259,21 @@ test('create a category while entering a payment without losing the draft', asyn
     categoryId: state.categories.find((c) => c.name === 'Workspace')?.id,
     amountKobo: 850000,
   });
+});
+
+test('browse periods, reject reversed ranges and recover on the inclusive end date', async ({
+  page,
+}) => {
+  await onboard(page);
+  await page.getByRole('tab', { name: 'Insights', exact: true }).click();
+  await pick(page, 'Date within period', '2024-01-31');
+  await page.getByRole('button', { name: 'Next period' }).click();
+  await expect(page.getByText('February 2024')).toBeVisible();
+  await page.getByRole('button', { name: 'Custom', exact: true }).click();
+  await pick(page, 'From (inclusive)', '2024-02-29');
+  await pick(page, 'To (inclusive)', '2024-02-28');
+  await expect(page.getByRole('alert')).toContainText('on or after');
+  await expect(page.getByRole('button', { name: 'Export this report' })).toBeDisabled();
+  await pick(page, 'To (inclusive)', '2024-02-29');
+  await expect(page.getByRole('button', { name: 'Export this report' })).toBeEnabled();
 });

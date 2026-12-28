@@ -1,4 +1,12 @@
-import { chartSeries, inclusiveRange, isDate, reportRange, summarize } from '../domain';
+import {
+  addDays,
+  addMonths,
+  chartSeries,
+  inclusiveRange,
+  isDate,
+  reportRange,
+  summarize,
+} from '../domain';
 import type { ChartPoint, DateRange, FinanceState, ReportPeriod, Summary } from '../domain';
 
 export interface ReportInputs {
@@ -11,7 +19,7 @@ export type ReportView =
   | { ok: true; range: DateRange; totals: Summary; points: ChartPoint[] }
   | { ok: false; error: string };
 
-/** Date fields are incomplete while typing; never let their domain errors escape render. */
+/** Keep out-of-calendar ranges recoverable without discarding the current filters. */
 export function prepareReport(state: FinanceState, inputs: ReportInputs): ReportView {
   const { period, anchor, start, end } = inputs;
   if (period === 'custom') {
@@ -55,5 +63,16 @@ export function prepareReport(state: FinanceState, inputs: ReportInputs): Report
         ? 'That period extends beyond the supported calendar. Choose another date or a shorter range.'
         : 'This report could not be calculated. Try a shorter date range.',
     };
+  }
+}
+
+export function shiftPeriod(anchor: string, period: ReportPeriod, direction: 1 | -1) {
+  if (period === 'custom' || !isDate(anchor)) return null;
+  try {
+    if (period === 'day' || period === 'week')
+      return addDays(anchor, direction * (period === 'day' ? 1 : 7));
+    return addMonths(anchor, direction * { month: 1, quarter: 3, year: 12 }[period]);
+  } catch {
+    return null;
   }
 }

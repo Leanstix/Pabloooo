@@ -12,12 +12,14 @@ export function DateField({
   onChange,
   mode = 'date',
   clearable = false,
+  caption,
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   mode?: 'date' | 'time';
   clearable?: boolean;
+  caption?: string;
 }) {
   const { colors } = useTheme();
   const time = mode === 'time';
@@ -40,9 +42,11 @@ export function DateField({
   }
   return (
     <View style={{ gap: 7 }}>
-      <Text size={13} weight="600">
-        {label}
-      </Text>
+      {!caption && (
+        <Text size={13} weight="600">
+          {label}
+        </Text>
+      )}
       <View
         style={{
           flexDirection: 'row',
@@ -56,12 +60,13 @@ export function DateField({
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={label}
-          accessibilityValue={{ text: display }}
+          accessibilityValue={{ text: caption || display }}
           onPress={open}
           style={{
             flex: 1,
             flexDirection: 'row',
             gap: 8,
+            justifyContent: caption ? 'center' : 'flex-start',
             alignItems: 'center',
             paddingHorizontal: 12,
             minHeight: 50,
@@ -73,7 +78,7 @@ export function DateField({
             size={18}
           />
           <Text weight="500" muted={!value} style={{ flexShrink: 1 }}>
-            {display}
+            {caption || display}
           </Text>
         </Pressable>
         {clearable && !!value && (

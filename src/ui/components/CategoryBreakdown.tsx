@@ -11,7 +11,7 @@ export function CategoryBreakdown({ state, range }: { state: FinanceState; range
   const items = categoryBreakdown(state, range)
     .filter((x) => x.kind === 'expense' && x.amountKobo > 0)
     .sort((a, b) => b.amountKobo - a.amountKobo);
-  const max = Math.max(1, ...items.map((x) => x.amountKobo));
+  const total = items.reduce((sum, item) => sum + item.amountKobo, 0);
   return (
     <View style={{ gap: 22 }}>
       {items.length ? (
@@ -24,13 +24,14 @@ export function CategoryBreakdown({ state, range }: { state: FinanceState; range
               <Text weight="600">{formatMoney(item.amountKobo)}</Text>
             </View>
             <Progress
-              value={item.amountKobo / max}
+              value={item.amountKobo / total}
               color={
                 state.categories.find((c) => c.id === item.categoryId)?.color || colors.positive
               }
               label={`${item.name} spending`}
             />
             <Text size={11} muted>
+              {((item.amountKobo / total) * 100).toFixed(1)}% of spending ·{' '}
               {item.percentOfIncome === null
                 ? 'No income recorded in this period'
                 : `${item.percentOfIncome.toFixed(1)}% of recorded income`}
