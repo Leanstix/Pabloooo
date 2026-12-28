@@ -54,7 +54,7 @@ export function GoalEditor({
   }
   return (
     <Sheet
-      title={goal ? 'A little closer' : 'Something to save for'}
+      title={goal ? 'Edit savings goal' : 'New savings goal'}
       subtitle="Track a goal without changing your transaction balance."
       visible
       onClose={onClose}

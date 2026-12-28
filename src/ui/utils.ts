@@ -30,3 +30,11 @@ export function validDate(value: string) {
 export function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : 'Something went wrong. Please try again.';
 }
+
+export function calendarDate(day: string) {
+  return new Date(day + 'T12:00:00').toLocaleDateString('en-NG', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}

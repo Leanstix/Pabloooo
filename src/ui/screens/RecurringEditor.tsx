@@ -53,7 +53,7 @@ export function RecurringEditor({
   }
   return (
     <Sheet
-      title={rule ? 'Edit recurring entry' : 'The regular things'}
+      title={rule ? 'Edit recurring entry' : 'New recurring entry'}
       subtitle="Track what repeats. Confirm each payment when it happens."
       visible
       onClose={onClose}

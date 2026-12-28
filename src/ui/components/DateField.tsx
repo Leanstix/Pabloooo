@@ -3,7 +3,7 @@ import { Keyboard, Pressable, View } from 'react-native';
 import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '../theme/Theme';
-import { localDate, today } from '../utils';
+import { calendarDate, localDate, today } from '../utils';
 import { Text } from './Text';
 
 export function DateField({
@@ -25,11 +25,7 @@ export function DateField({
   const time = mode === 'time';
   // Parse calendar dates in local time. ISO date-only construction can shift a day west of UTC.
   const seed = new Date(time ? today() + 'T' + value + ':00' : (value || today()) + 'T12:00:00');
-  const display = time
-    ? value
-    : !value
-      ? 'Choose date'
-      : seed.toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
+  const display = time ? value : !value ? 'Choose date' : calendarDate(value);
   function open() {
     Keyboard.dismiss();
     DateTimePickerAndroid.open({

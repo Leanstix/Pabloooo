@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { SavingsGoal } from '../../domain/types';
+import { calendarDate } from '../utils';
 import { formatMoney } from '../../domain';
 import { Text } from './Text';
 import { Progress } from './Progress';
@@ -33,10 +34,10 @@ export function GoalCard({ goal, onPress }: { goal: SavingsGoal; onPress: () => 
           <Text weight="700">{goal.name}</Text>
           <Text size={12} muted>
             {complete
-              ? 'You made it. Take a moment.'
+              ? 'Target reached'
               : goal.targetDate
-                ? `Aiming for ${goal.targetDate}`
-                : 'One step at a time'}
+                ? `Target date · ${calendarDate(goal.targetDate)}`
+                : 'No target date'}
           </Text>
         </View>
         <Text weight="700" size={13}>

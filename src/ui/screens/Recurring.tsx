@@ -10,7 +10,7 @@ import { Text } from '../components/Text';
 import { EmptyState } from '../components/EmptyState';
 import { RecurringEditor } from './RecurringEditor';
 import { useTask } from '../hooks/useTask';
-import { today, uid } from '../utils';
+import { calendarDate, today, uid } from '../utils';
 import { useTheme } from '../theme/Theme';
 export function Recurring({ controller }: { controller: AppController }) {
   const [editor, setEditor] = useState<RecurringRule | 'new' | null>(null);
@@ -40,7 +40,7 @@ export function Recurring({ controller }: { controller: AppController }) {
   return (
     <>
       <Screen
-        title="The regular things"
+        title="Recurring entries"
         subtitle="Subscriptions, bills and steady income."
         action={<Button label="New" icon="add" onPress={() => setEditor('new')} />}
       >
@@ -59,7 +59,7 @@ export function Recurring({ controller }: { controller: AppController }) {
                     </Text>
                     <Text size={12} muted>
                       {rule.frequency} · {rule.kind} ·{' '}
-                      {rule.active ? `due ${rule.nextDueDate}` : 'paused'}
+                      {rule.active ? `due ${calendarDate(rule.nextDueDate)}` : 'paused'}
                     </Text>
                   </View>
                   <Text weight="700">{formatMoney(rule.amountKobo)}</Text>
@@ -104,7 +104,7 @@ export function Recurring({ controller }: { controller: AppController }) {
         ) : (
           <Card>
             <EmptyState
-              title="Give your regulars a home"
+              title="No schedules yet"
               body="Track bills, subscriptions or income that repeats."
               action="Add a recurring entry"
               onPress={() => setEditor('new')}
