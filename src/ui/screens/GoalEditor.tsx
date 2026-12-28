@@ -1,3 +1,4 @@
+import { DateField } from '../components/DateField';
 import React, { useState } from 'react';
 import type { AppController } from '../../app/contracts';
 import type { SavingsGoal } from '../../domain/types';
@@ -34,7 +35,7 @@ export function GoalEditor({
       (date && !validDate(date))
     )
       return task.setError(
-        'Enter a name, positive target, valid saved amount and optional YYYY-MM-DD date.',
+        'Enter a name, positive target, valid saved amount and an optional target date.',
       );
     task.run(
       () =>
@@ -78,12 +79,7 @@ export function GoalEditor({
         keyboardType="decimal-pad"
         hint="Update this amount as you set money aside."
       />
-      <Field
-        label="Target date (optional)"
-        value={date}
-        onChangeText={setDate}
-        placeholder="YYYY-MM-DD"
-      />
+      <DateField label="Target date (optional)" value={date} onChange={setDate} clearable />
       {!!task.error && <Text accessibilityRole="alert">{task.error}</Text>}
       <Button label="Save goal" onPress={save} busy={task.busy} />
       {goal && (

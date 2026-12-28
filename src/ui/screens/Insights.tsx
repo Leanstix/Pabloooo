@@ -1,3 +1,4 @@
+import { DateField } from '../components/DateField';
 import React, { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import type { AppController } from '../../app/contracts';
@@ -5,7 +6,7 @@ import { prepareReport } from '../report';
 import { Screen } from '../components/Screen';
 import { Chip } from '../components/Chip';
 import { Card } from '../components/Card';
-import { Field } from '../components/Field';
+
 import { Text } from '../components/Text';
 import { Button } from '../components/Button';
 import { Section } from '../components/Section';
@@ -53,26 +54,11 @@ export function Insights({ controller }: { controller: AppController }) {
       </ScrollView>
       {period === 'custom' ? (
         <View style={{ gap: 12 }}>
-          <Field
-            label="From (inclusive)"
-            value={start}
-            onChangeText={setStart}
-            placeholder="YYYY-MM-DD"
-          />
-          <Field
-            label="To (inclusive)"
-            value={end}
-            onChangeText={setEnd}
-            placeholder="YYYY-MM-DD"
-          />
+          <DateField label="From (inclusive)" value={start} onChange={setStart} />
+          <DateField label="To (inclusive)" value={end} onChange={setEnd} />
         </View>
       ) : (
-        <Field
-          label="Date within period"
-          value={anchor}
-          onChangeText={setAnchor}
-          placeholder="YYYY-MM-DD"
-        />
+        <DateField label="Date within period" value={anchor} onChange={setAnchor} />
       )}
       {report.ok ? (
         <>

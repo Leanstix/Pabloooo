@@ -1,3 +1,4 @@
+import { DateField } from '../components/DateField';
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import type { AppController } from '../../app/contracts';
@@ -100,7 +101,7 @@ export function RecurringEditor({
           />
         ))}
       </View>
-      <Field label="Next due date" value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" />
+      <DateField label="Next due date" value={date} onChange={setDate} />
       {!!task.error && <Text accessibilityRole="alert">{task.error}</Text>}
       <Button label="Save recurring entry" onPress={save} busy={task.busy} />
       {rule && (

@@ -14,6 +14,7 @@ await build({
   jsx: 'automatic',
   define: { 'process.env.NODE_ENV': '"development"', __DEV__: 'true' },
   alias: {
+    '@react-native-community/datetimepicker': resolve('tests/browser/picker-adapter.ts'),
     'react-native': 'react-native-web',
     'react-native-svg': resolve('node_modules/react-native-svg/lib/module/elements.web.js'),
     'expo-status-bar': resolve('tests/browser/status-bar.ts'),

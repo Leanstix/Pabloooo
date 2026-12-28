@@ -1,3 +1,4 @@
+import { DateField } from '../components/DateField';
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import type { AppController } from '../../app/contracts';
@@ -45,7 +46,7 @@ export function EntryEditor({
       return task.setError('Enter an amount greater than ₦0, with at most two decimal places.');
     if (!categoryId) return task.setError('Choose a category for this entry.');
     if (!validDate(date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time))
-      return task.setError('Use a valid date (YYYY-MM-DD) and time (HH:MM).');
+      return task.setError('Choose a valid date and time.');
     task.run(
       () =>
         controller.dispatch({
@@ -117,22 +118,10 @@ export function EntryEditor({
       )}
       <View style={{ flexDirection: 'row', gap: 12 }}>
         <View style={{ flex: 1 }}>
-          <Field
-            label="Date"
-            value={date}
-            onChangeText={setDate}
-            placeholder="YYYY-MM-DD"
-            keyboardType="numbers-and-punctuation"
-          />
+          <DateField label="Date" value={date} onChange={setDate} />
         </View>
-        <View style={{ width: 100 }}>
-          <Field
-            label="Time"
-            value={time}
-            onChangeText={setTime}
-            placeholder="HH:MM"
-            keyboardType="numbers-and-punctuation"
-          />
+        <View style={{ width: 110 }}>
+          <DateField label="Time" value={time} onChange={setTime} mode="time" />
         </View>
       </View>
       <Field
