@@ -2,6 +2,14 @@
 
 An Android money journal built with React Native, TypeScript and Expo. Record money in and money out, see where it goes, and plan the next budget cycle. Currency is Nigerian naira (NGN).
 
+## Screen previews
+
+| Home                                        | New entry                                 | Insights                                         |
+| ------------------------------------------- | ----------------------------------------- | ------------------------------------------------ |
+| ![Cycle summary](docs/screenshots/home.png) | ![Entry form](docs/screenshots/entry.png) | ![Monthly report](docs/screenshots/insights.png) |
+
+These previews use sample entries in the browser test harness. See [category management](docs/screenshots/categories.png) and [dark settings](docs/screenshots/settings-dark.png).
+
 ## What works
 
 - Income and expense entry with merchant, notes, local date/time, editing and soft deletion.
